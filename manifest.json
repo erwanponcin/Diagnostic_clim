@@ -1,0 +1,20 @@
+{
+  "name": "Diagnostic Clim Interne (VRV/DRV & Split)",
+  "short_name": "Diag Clim",
+  "description": "Arbre de décision interne de dépannage frigorifique (VRV/DRV & Mono split) avec mode hors ligne.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0f172a",
+  "theme_color": "#1f3a52",
+  "lang": "fr",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
