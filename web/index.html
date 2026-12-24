@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Diagnostic Clim</title>
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#0f172a" />
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; background: #0f172a; color: #e2e8f0; }
+    .wrap { max-width: 820px; margin: 0 auto; padding: 20px; }
+    h1 { font-size: 1.35rem; margin: 0 0 12px; }
+    .meta { font-size: .85rem; color: #94a3b8; margin-bottom: 16px; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+    select, input, button { font: inherit; border-radius: 8px; border: 1px solid #475569; padding: 10px 12px; }
+    select, input { background: #0f172a; color: #f8fafc; flex: 1; min-width: 180px; }
+    button { background: #0284c7; color: #fff; border: none; cursor: pointer; font-weight: 600; }
+    button.secondary { background: #334155; }
+    button.oui { background: #16a34a; }
+    button.non { background: #dc2626; }
+    .badge { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: .78rem; background: #0369a1; color: #e0f2fe; margin-bottom: 8px; }
+    .notes { white-space: pre-line; font-size: .92rem; color: #cbd5e1; margin-top: 10px; }
+    .codes { max-height: 240px; overflow: auto; font-size: .9rem; }
+    .code-item { padding: 8px; border-bottom: 1px solid #334155; display: flex; justify-content: space-between; gap: 10px; align-items: center; }
+    .code-item button { padding: 6px 10px; font-size: .82rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Diagnostic Clim (VRV/DRV, Mono split, Multi split)</h1>
+    <div id="meta" class="meta">Chargement...</div>
+
+    <div class="card">
+      <div class="row">
+        <select id="systeme"></select>
+        <select id="symptome"></select>
+        <button id="btnStart" class="secondary">Démarrer l'arbre</button>
+      </div>
+      <div class="row">
+        <select id="constructeur"><option value="">Tous constructeurs</option></select>
+        <input id="codeSearch" placeholder="Rechercher un code défaut (ex. U4, E3, 01)..." />
+      </div>
+      <div id="codeResults" class="codes"></div>
+    </div>
+
+    <div id="stage" class="card"></div>
+  </div>
+  <script src="./app.js"></script>
+</body>
+</html>
