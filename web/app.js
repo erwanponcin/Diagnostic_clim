@@ -2,6 +2,7 @@ let DATA = null;
 let historyStack = [];
 let currentNodeId = null;
 let currentSystem = "";
+let currentLabel = "";
 
 const el = (id) => document.getElementById(id);
 
@@ -12,48 +13,112 @@ async function init() {
   const res = await fetch("./arbre.json", { cache: "no-store" });
   DATA = await res.json();
 
-  const s = DATA.meta?.stats || {};
-  el("meta").textContent =
-    `Source : ${DATA.meta?.source_excel || "arbre.json"} · ` +
-    `${s.noeuds ?? 0} nœuds · ${s.conclusions ?? 0} conclusions · ${s.codes_defauts ?? 0} codes`;
-
-  setupDeparts();
-  setupCodes();
-  startFromSelect();
+  setupHome();
 }
 
-function setupDeparts() {
+function setupHome() {
   const systems = [...new Set(DATA.departs.map((d) => d.systeme))];
   const sysSel = el("systeme");
-  sysSel.innerHTML = systems.map((x) => `<option value="${esc(x)}">${esc(x)}</option>`).join("");
+  sysSel.innerHTML = systems.map((s) => `<option value="${esc(s)}">${esc(s)}</option>`).join("");
   sysSel.onchange = () => {
     fillSymptoms();
     renderCodes();
   };
-  el("symptome").onchange = startFromSelect;
-  el("btnStart").onclick = startFromSelect;
+
   fillSymptoms();
+
+  const brands = [...new Set(DATA.codes_defauts.map((c) => c.constructeur))].sort();
+  el("constructeur").innerHTML =
+    `<option value="">Tous les constructeurs</option>` +
+    brands.map((b) => `<option value="${esc(b)}">${esc(b)}</option>`).join("");
+  el("constructeur").onchange = renderCodes;
+  el("codeSearch").oninput = renderCodes;
+
+  el("btnStart").onclick = () => {
+    currentSystem = el("systeme").value;
+    const symSel = el("symptome");
+    currentLabel = symSel.options[symSel.selectedIndex]?.text || "";
+    historyStack = [];
+    currentNodeId = null;
+    showDiagView();
+    goTo(symSel.value);
+  };
 }
 
 function fillSymptoms() {
   const sys = el("systeme").value;
   const list = DATA.departs.filter((d) => d.systeme === sys);
-  const symSel = el("symptome");
-  symSel.innerHTML = list
+  el("symptome").innerHTML = list
     .map((d) => `<option value="${esc(d.noeud_depart)}">${esc(d.symptome)}</option>`)
     .join("");
 }
 
-function startFromSelect() {
-  currentSystem = el("systeme").value;
-  const startNode = el("symptome").value;
+function renderCodes() {
+  const brand = el("constructeur").value;
+  const q = el("codeSearch").value.trim().toLowerCase();
+  const sys = el("systeme").value;
+  const box = el("codeResults");
+
+  if (!brand && !q) {
+    box.classList.add("hidden");
+    box.innerHTML = "";
+    return;
+  }
+
+  const matches = DATA.codes_defauts
+    .filter((c) => !brand || c.constructeur === brand)
+    .filter((c) => !q || `${c.constructeur} ${c.code_defaut} ${c.signification}`.toLowerCase().includes(q))
+    .slice(0, 20);
+
+  box.classList.remove("hidden");
+  if (!matches.length) {
+    box.innerHTML = `<div class="code-item"><span>Aucun code trouvé.</span></div>`;
+    return;
+  }
+
+  box.innerHTML = matches.map((c) => {
+    let target = c.entree_arbre;
+    if (c.type_cible === "jeton") {
+      target = c.cibles_par_systeme?.[sys] || Object.values(c.cibles_par_systeme || {})[0] || "";
+    }
+    return `
+      <div class="code-item">
+        <div>
+          <strong>${esc(c.constructeur)} ${esc(c.code_defaut)}</strong><br />
+          <span>${esc(c.signification)}</span>
+        </div>
+        <button class="btn-small" data-target="${esc(target)}" data-label="Code ${esc(c.constructeur)} ${esc(c.code_defaut)}">Choisir</button>
+      </div>
+    `;
+  }).join("");
+
+  box.querySelectorAll("button[data-target]").forEach((btn) => {
+    btn.onclick = () => {
+      currentSystem = sys;
+      currentLabel = btn.dataset.label || "";
+      historyStack = [];
+      currentNodeId = null;
+      showDiagView();
+      goTo(btn.dataset.target);
+    };
+  });
+}
+
+function showHomeView() {
+  el("viewDiag").classList.add("hidden");
+  el("viewStart").classList.remove("hidden");
   historyStack = [];
-  goTo(startNode);
+  currentNodeId = null;
+}
+
+function showDiagView() {
+  el("viewStart").classList.add("hidden");
+  el("viewDiag").classList.remove("hidden");
 }
 
 function goTo(targetId) {
   if (!targetId || targetId === "TERMINE") {
-    el("stage").innerHTML = `<div class="badge">Fin</div><p>Diagnostic terminé.</p>`;
+    renderEnd();
     return;
   }
   if (DATA.conclusions[targetId]) {
@@ -68,88 +133,95 @@ function goTo(targetId) {
     renderNode(DATA.noeuds[targetId]);
     return;
   }
-  el("stage").innerHTML = `<p>Cible inconnue : ${esc(targetId)}</p>`;
+  renderEnd();
 }
 
 function goBack() {
   const prev = historyStack.pop();
-  if (!prev) return startFromSelect();
+  if (!prev) {
+    showHomeView();
+    return;
+  }
   currentNodeId = null;
   goTo(prev);
 }
 
+function cleanNotes(raw) {
+  if (!raw) return "";
+  return String(raw)
+    .split("|")
+    .map((p) => p.trim())
+    .filter((p) => p && !p.startsWith("Système :") && p !== currentLabel)
+    .join("\n");
+}
+
 function renderNode(node) {
-  el("stage").innerHTML = `
-    <div class="badge">${esc(currentSystem)} · ${esc(node.id_noeud)}</div>
-    <h2>${esc(node.question_ou_action)}</h2>
-    <div class="row">
-      <button class="oui" id="btnOui">Oui → ${esc(node.si_oui || "TERMINE")}</button>
-      <button class="non" id="btnNon">Non → ${esc(node.si_non || "TERMINE")}</button>
-      <button class="secondary" id="btnBack">Retour</button>
+  el("diagContext").textContent = currentLabel ? `${currentSystem} · ${currentLabel}` : currentSystem;
+  el("diagStep").textContent = `Étape ${historyStack.length + 1}`;
+  const notes = cleanNotes(node.notes_terrain);
+
+  el("diagContent").innerHTML = `
+    <h2 class="step-title">${esc(node.question_ou_action)}</h2>
+    ${notes ? `<div class="notes">${esc(notes)}</div>` : ""}
+    <div class="actions">
+      <button class="btn-oui" id="btnOui">Oui</button>
+      <button class="btn-non" id="btnNon">Non</button>
     </div>
-    ${node.notes_terrain ? `<div class="notes">${esc(node.notes_terrain)}</div>` : ""}
+    <div class="nav-footer">
+      <button class="btn-ghost" id="btnBack">← Étape précédente</button>
+      <button class="btn-ghost" id="btnHome">Nouveau diagnostic</button>
+    </div>
   `;
   el("btnOui").onclick = () => goTo(node.si_oui);
   el("btnNon").onclick = () => goTo(node.si_non);
   el("btnBack").onclick = goBack;
+  el("btnHome").onclick = showHomeView;
+}
+
+function criticiteClass(crit) {
+  const c = String(crit || "").toLowerCase();
+  if (c.includes("crit")) return "badge badge-crit";
+  if (c.includes("maj")) return "badge badge-maj";
+  if (c.includes("min")) return "badge badge-min";
+  return "badge";
 }
 
 function renderConclusion(c) {
-  el("stage").innerHTML = `
-    <div class="badge">Conclusion ${esc(c.id_conclusion)} · Criticité : ${esc(c.criticite)}</div>
-    <h2>${esc(c.panne_probable)}</h2>
-    <p><strong>Actions correctives :</strong> ${esc(c.actions_correctives)}</p>
-    <p><strong>Pièces à prévoir :</strong> ${esc(c.pieces_a_prevoir)}</p>
-    <div class="row">
-      <button class="secondary" id="btnBack">Retour</button>
-      <button id="btnReset">Nouveau diagnostic</button>
+  el("diagContext").textContent = currentLabel ? `${currentSystem} · ${currentLabel}` : currentSystem;
+  el("diagStep").textContent = "Résultat";
+
+  el("diagContent").innerHTML = `
+    <span class="${criticiteClass(c.criticite)}">Priorité : ${esc(c.criticite || "À qualifier")}</span>
+    <h2 class="step-title">${esc(c.panne_probable)}</h2>
+    <div class="detail-block">
+      <h3>Actions recommandées</h3>
+      <p>${esc(c.actions_correctives)}</p>
+    </div>
+    <div class="detail-block">
+      <h3>Pièces à prévoir</h3>
+      <p>${esc(c.pieces_a_prevoir || "-")}</p>
+    </div>
+    <div class="nav-footer">
+      <button class="btn-ghost" id="btnBack">← Étape précédente</button>
+      <button class="btn-primary" style="width:auto;padding:10px 16px;" id="btnHome">Nouveau diagnostic</button>
     </div>
   `;
   el("btnBack").onclick = goBack;
-  el("btnReset").onclick = startFromSelect;
+  el("btnHome").onclick = showHomeView;
 }
 
-function setupCodes() {
-  const brands = [...new Set(DATA.codes_defauts.map((c) => c.constructeur))].sort();
-  el("constructeur").innerHTML =
-    `<option value="">Tous constructeurs</option>` +
-    brands.map((b) => `<option value="${esc(b)}">${esc(b)}</option>`).join("");
-  el("constructeur").onchange = renderCodes;
-  el("codeSearch").oninput = renderCodes;
-  renderCodes();
-}
-
-function renderCodes() {
-  const brand = el("constructeur").value;
-  const q = el("codeSearch").value.trim().toLowerCase();
-  const sys = el("systeme").value;
-
-  const matches = DATA.codes_defauts
-    .filter((c) => (!brand || c.constructeur === brand))
-    .filter((c) => !q || `${c.constructeur} ${c.code_defaut} ${c.signification}`.toLowerCase().includes(q))
-    .slice(0, 30);
-
-  el("codeResults").innerHTML = matches.map((c, idx) => {
-    let target = c.entree_arbre;
-    if (c.type_cible === "jeton") {
-      target = c.cibles_par_systeme?.[sys] || Object.values(c.cibles_par_systeme || {})[0] || "";
-    }
-    return `
-      <div class="code-item">
-        <div><strong>${esc(c.constructeur)} ${esc(c.code_defaut)}</strong> — ${esc(c.signification)}</div>
-        <button data-idx="${idx}" data-target="${esc(target)}">Ouvrir</button>
-      </div>
-    `;
-  }).join("") || `<div class="code-item">Aucun code trouvé.</div>`;
-
-  el("codeResults").querySelectorAll("button[data-target]").forEach((btn) => {
-    btn.onclick = () => {
-      currentSystem = sys;
-      historyStack = [];
-      currentNodeId = null;
-      goTo(btn.dataset.target);
-    };
-  });
+function renderEnd() {
+  el("diagContext").textContent = currentSystem;
+  el("diagStep").textContent = "Terminé";
+  el("diagContent").innerHTML = `
+    <h2 class="step-title">Diagnostic terminé</h2>
+    <div class="nav-footer">
+      <button class="btn-ghost" id="btnBack">← Étape précédente</button>
+      <button class="btn-primary" style="width:auto;padding:10px 16px;" id="btnHome">Nouveau diagnostic</button>
+    </div>
+  `;
+  el("btnBack").onclick = goBack;
+  el("btnHome").onclick = showHomeView;
 }
 
 function esc(str) {
