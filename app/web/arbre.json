@@ -2,12 +2,12 @@
   "meta": {
     "version": "prod",
     "source_excel": "modele_arbre_decision_clim.xlsx",
-    "genere_le": "2026-12-24 10:05 UTC",
+    "genere_le": "2026-12-24 10:25 UTC",
     "stats": {
-      "noeuds": 94,
+      "noeuds": 82,
       "conclusions": 25,
-      "codes_defauts": 209,
-      "departs": 29
+      "codes_defauts": 208,
+      "departs": 24
     }
   },
   "departs": [
@@ -138,99 +138,61 @@
       "jeton": "CODE"
     },
     {
-      "systeme": "Eau glacée / CTA",
-      "symptome": "CTA ne démarre pas",
-      "noeud_depart": "CTA1-1",
-      "jeton": "NODEM"
-    },
-    {
-      "systeme": "Eau glacée / CTA",
-      "symptome": "Unité / zone ne répond pas",
-      "noeud_depart": "CTA1-3",
-      "jeton": "UI"
-    },
-    {
-      "systeme": "Eau glacée / CTA",
-      "symptome": "Manque de froid / chaud",
-      "noeud_depart": "CTA2-1",
+      "systeme": "VRV/DRV",
+      "symptome": "Manque de chauffage / dégivrage",
+      "noeud_depart": "CHAUD1-1",
       "jeton": "PERF"
     },
     {
-      "systeme": "Eau glacée / CTA",
-      "symptome": "Défaut haute pression (groupe amont)",
-      "noeud_depart": "CTA5-1",
-      "jeton": "HP"
+      "systeme": "Mono split",
+      "symptome": "Manque de chauffage / dégivrage",
+      "noeud_depart": "CHAUD1-1",
+      "jeton": "PERF"
     },
     {
-      "systeme": "Eau glacée / CTA",
-      "symptome": "Défaut basse pression / débit d'eau",
-      "noeud_depart": "CTA6-1",
-      "jeton": "BP"
-    },
-    {
-      "systeme": "Eau glacée / CTA",
-      "symptome": "Fuite d'eau / condensats",
-      "noeud_depart": "CTA3-1",
-      "jeton": "FUITE"
-    },
-    {
-      "systeme": "Eau glacée / CTA",
-      "symptome": "Bruit / vibrations",
-      "noeud_depart": "CTA4-1",
-      "jeton": "BRUIT"
-    },
-    {
-      "systeme": "Eau glacée / CTA",
-      "symptome": "Code défaut affiché",
-      "noeud_depart": "CTA7-1",
-      "jeton": "CODE"
+      "systeme": "Multi split",
+      "symptome": "Manque de chauffage / dégivrage",
+      "noeud_depart": "CHAUD1-1",
+      "jeton": "PERF"
     }
   ],
   "jetons_vers_noeuds": {
     "NODEM": {
       "VRV/DRV": "VRF1-1",
       "Mono split": "MS1-1",
-      "Multi split": "MS1-1",
-      "Eau glacée / CTA": "CTA1-1"
+      "Multi split": "MS1-1"
     },
     "UI": {
-      "VRV/DRV": "VRF2-1",
-      "Eau glacée / CTA": "CTA1-3"
+      "VRV/DRV": "VRF2-1"
     },
     "PERF": {
-      "VRV/DRV": "VRF3-1",
-      "Mono split": "MS2-1",
-      "Multi split": "MS2-1",
-      "Eau glacée / CTA": "CTA2-1"
+      "VRV/DRV": "CHAUD1-1",
+      "Mono split": "CHAUD1-1",
+      "Multi split": "CHAUD1-1"
     },
     "HP": {
       "VRV/DRV": "VRF4-1",
       "Mono split": "MS5-1",
-      "Multi split": "MS5-1",
-      "Eau glacée / CTA": "CTA5-1"
+      "Multi split": "MS5-1"
     },
     "BP": {
       "VRV/DRV": "VRF5-1",
       "Mono split": "MS6-1",
-      "Multi split": "MS6-1",
-      "Eau glacée / CTA": "CTA6-1"
+      "Multi split": "MS6-1"
     },
     "FUITE": {
       "VRV/DRV": "VRF6-1",
       "Mono split": "MS3-1",
-      "Multi split": "MS3-1",
-      "Eau glacée / CTA": "CTA3-1"
+      "Multi split": "MS3-1"
     },
     "CODE": {
       "VRV/DRV": "VRF7-1",
       "Mono split": "MS7-1",
-      "Multi split": "MS7-1",
-      "Eau glacée / CTA": "CTA7-1"
+      "Multi split": "MS7-1"
     },
     "BRUIT": {
       "Mono split": "MS4-1",
-      "Multi split": "MS4-1",
-      "Eau glacée / CTA": "CTA4-1"
+      "Multi split": "MS4-1"
     }
   },
   "codes_defauts": [
@@ -545,8 +507,7 @@
       "cibles_par_systeme": {
         "VRV/DRV": "VRF4-1",
         "Mono split": "MS5-1",
-        "Multi split": "MS5-1",
-        "Eau glacée / CTA": "CTA5-1"
+        "Multi split": "MS5-1"
       },
       "confiance": "Moyen",
       "remarque": "Lecture LED : OPERATION = dizaines, TIMER = unités. Gammes Takao, Zenkeo, Dojo, Kazendo, gainables, multi-splits."
@@ -562,8 +523,7 @@
       "cibles_par_systeme": {
         "VRV/DRV": "VRF4-1",
         "Mono split": "MS5-1",
-        "Multi split": "MS5-1",
-        "Eau glacée / CTA": "CTA5-1"
+        "Multi split": "MS5-1"
       },
       "confiance": "Moyen",
       "remarque": "Lecture LED : OPERATION = dizaines, TIMER = unités. Gammes Takao, Zenkeo, Dojo, Kazendo, gainables, multi-splits."
@@ -579,8 +539,7 @@
       "cibles_par_systeme": {
         "VRV/DRV": "VRF5-1",
         "Mono split": "MS6-1",
-        "Multi split": "MS6-1",
-        "Eau glacée / CTA": "CTA6-1"
+        "Multi split": "MS6-1"
       },
       "confiance": "Moyen",
       "remarque": "Lecture LED : OPERATION = dizaines, TIMER = unités. Gammes Takao, Zenkeo, Dojo, Kazendo, gainables, multi-splits."
@@ -596,8 +555,7 @@
       "cibles_par_systeme": {
         "VRV/DRV": "VRF5-1",
         "Mono split": "MS6-1",
-        "Multi split": "MS6-1",
-        "Eau glacée / CTA": "CTA6-1"
+        "Multi split": "MS6-1"
       },
       "confiance": "Moyen",
       "remarque": "Lecture LED : OPERATION = dizaines, TIMER = unités. Gammes Takao, Zenkeo, Dojo, Kazendo, gainables, multi-splits."
@@ -623,10 +581,9 @@
       "entree_arbre": "PERF",
       "type_cible": "jeton",
       "cibles_par_systeme": {
-        "VRV/DRV": "VRF3-1",
-        "Mono split": "MS2-1",
-        "Multi split": "MS2-1",
-        "Eau glacée / CTA": "CTA2-1"
+        "VRV/DRV": "CHAUD1-1",
+        "Mono split": "CHAUD1-1",
+        "Multi split": "CHAUD1-1"
       },
       "confiance": "Moyen",
       "remarque": "Lecture LED : OPERATION = dizaines, TIMER = unités. Gammes Takao, Zenkeo, Dojo, Kazendo, gainables, multi-splits."
@@ -654,8 +611,7 @@
       "cibles_par_systeme": {
         "VRV/DRV": "VRF4-1",
         "Mono split": "MS5-1",
-        "Multi split": "MS5-1",
-        "Eau glacée / CTA": "CTA5-1"
+        "Multi split": "MS5-1"
       },
       "confiance": "Moyen",
       "remarque": "Lecture LED : OPERATION = dizaines, TIMER = unités. Gammes Takao, Zenkeo, Dojo, Kazendo, gainables, multi-splits."
@@ -717,10 +673,9 @@
       "entree_arbre": "PERF",
       "type_cible": "jeton",
       "cibles_par_systeme": {
-        "VRV/DRV": "VRF3-1",
-        "Mono split": "MS2-1",
-        "Multi split": "MS2-1",
-        "Eau glacée / CTA": "CTA2-1"
+        "VRV/DRV": "CHAUD1-1",
+        "Mono split": "CHAUD1-1",
+        "Multi split": "CHAUD1-1"
       },
       "confiance": "Élevé",
       "remarque": "Codes VRV et splits Daikin ; confirmer sur la notice du modèle."
@@ -820,8 +775,7 @@
       "cibles_par_systeme": {
         "VRV/DRV": "VRF4-1",
         "Mono split": "MS5-1",
-        "Multi split": "MS5-1",
-        "Eau glacée / CTA": "CTA5-1"
+        "Multi split": "MS5-1"
       },
       "confiance": "Élevé",
       "remarque": "Codes VRV et splits Daikin ; confirmer sur la notice du modèle."
@@ -837,8 +791,7 @@
       "cibles_par_systeme": {
         "VRV/DRV": "VRF5-1",
         "Mono split": "MS6-1",
-        "Multi split": "MS6-1",
-        "Eau glacée / CTA": "CTA6-1"
+        "Multi split": "MS6-1"
       },
       "confiance": "Élevé",
       "remarque": "Codes VRV et splits Daikin ; confirmer sur la notice du modèle."
@@ -902,8 +855,7 @@
       "cibles_par_systeme": {
         "VRV/DRV": "VRF5-1",
         "Mono split": "MS6-1",
-        "Multi split": "MS6-1",
-        "Eau glacée / CTA": "CTA6-1"
+        "Multi split": "MS6-1"
       },
       "confiance": "Moyen",
       "remarque": "Codes VRV et splits Daikin ; confirmer sur la notice du modèle."
@@ -919,8 +871,7 @@
       "cibles_par_systeme": {
         "VRV/DRV": "VRF4-1",
         "Mono split": "MS5-1",
-        "Multi split": "MS5-1",
-        "Eau glacée / CTA": "CTA5-1"
+        "Multi split": "MS5-1"
       },
       "confiance": "Moyen",
       "remarque": "Codes VRV et splits Daikin ; confirmer sur la notice du modèle."
@@ -1104,8 +1055,7 @@
       "cibles_par_systeme": {
         "VRV/DRV": "VRF5-1",
         "Mono split": "MS6-1",
-        "Multi split": "MS6-1",
-        "Eau glacée / CTA": "CTA6-1"
+        "Multi split": "MS6-1"
       },
       "confiance": "Élevé",
       "remarque": "Codes VRV et splits Daikin ; confirmer sur la notice du modèle."
@@ -1359,10 +1309,9 @@
       "entree_arbre": "PERF",
       "type_cible": "jeton",
       "cibles_par_systeme": {
-        "VRV/DRV": "VRF3-1",
-        "Mono split": "MS2-1",
-        "Multi split": "MS2-1",
-        "Eau glacée / CTA": "CTA2-1"
+        "VRV/DRV": "CHAUD1-1",
+        "Mono split": "CHAUD1-1",
+        "Multi split": "CHAUD1-1"
       },
       "confiance": "Élevé",
       "remarque": "Mitsubishi Electric ; la signification varie selon la gamme et la télécommande, confirmer sur la notice."
@@ -1376,10 +1325,9 @@
       "entree_arbre": "PERF",
       "type_cible": "jeton",
       "cibles_par_systeme": {
-        "VRV/DRV": "VRF3-1",
-        "Mono split": "MS2-1",
-        "Multi split": "MS2-1",
-        "Eau glacée / CTA": "CTA2-1"
+        "VRV/DRV": "CHAUD1-1",
+        "Mono split": "CHAUD1-1",
+        "Multi split": "CHAUD1-1"
       },
       "confiance": "Moyen",
       "remarque": "Mitsubishi Electric ; la signification varie selon la gamme et la télécommande, confirmer sur la notice."
@@ -1419,8 +1367,7 @@
       "cibles_par_systeme": {
         "VRV/DRV": "VRF4-1",
         "Mono split": "MS5-1",
-        "Multi split": "MS5-1",
-        "Eau glacée / CTA": "CTA5-1"
+        "Multi split": "MS5-1"
       },
       "confiance": "Moyen",
       "remarque": "Mitsubishi Electric ; la signification varie selon la gamme et la télécommande, confirmer sur la notice."
@@ -1436,8 +1383,7 @@
       "cibles_par_systeme": {
         "VRV/DRV": "VRF4-1",
         "Mono split": "MS5-1",
-        "Multi split": "MS5-1",
-        "Eau glacée / CTA": "CTA5-1"
+        "Multi split": "MS5-1"
       },
       "confiance": "Moyen",
       "remarque": "Mitsubishi Electric ; la signification varie selon la gamme et la télécommande, confirmer sur la notice."
@@ -1453,8 +1399,7 @@
       "cibles_par_systeme": {
         "VRV/DRV": "VRF5-1",
         "Mono split": "MS6-1",
-        "Multi split": "MS6-1",
-        "Eau glacée / CTA": "CTA6-1"
+        "Multi split": "MS6-1"
       },
       "confiance": "Moyen",
       "remarque": "Mitsubishi Electric ; la signification varie selon la gamme et la télécommande, confirmer sur la notice."
@@ -1542,8 +1487,7 @@
       "cibles_par_systeme": {
         "VRV/DRV": "VRF5-1",
         "Mono split": "MS6-1",
-        "Multi split": "MS6-1",
-        "Eau glacée / CTA": "CTA6-1"
+        "Multi split": "MS6-1"
       },
       "confiance": "Moyen",
       "remarque": "Mitsubishi Electric ; la signification varie selon la gamme et la télécommande, confirmer sur la notice."
@@ -1559,8 +1503,7 @@
       "cibles_par_systeme": {
         "VRV/DRV": "VRF5-1",
         "Mono split": "MS6-1",
-        "Multi split": "MS6-1",
-        "Eau glacée / CTA": "CTA6-1"
+        "Multi split": "MS6-1"
       },
       "confiance": "Moyen",
       "remarque": "Mitsubishi Electric ; la signification varie selon la gamme et la télécommande, confirmer sur la notice."
@@ -1576,8 +1519,7 @@
       "cibles_par_systeme": {
         "VRV/DRV": "VRF5-1",
         "Mono split": "MS6-1",
-        "Multi split": "MS6-1",
-        "Eau glacée / CTA": "CTA6-1"
+        "Multi split": "MS6-1"
       },
       "confiance": "Moyen",
       "remarque": "Mitsubishi Electric ; la signification varie selon la gamme et la télécommande, confirmer sur la notice."
@@ -1593,8 +1535,7 @@
       "cibles_par_systeme": {
         "VRV/DRV": "VRF4-1",
         "Mono split": "MS5-1",
-        "Multi split": "MS5-1",
-        "Eau glacée / CTA": "CTA5-1"
+        "Multi split": "MS5-1"
       },
       "confiance": "Moyen",
       "remarque": "Mitsubishi Electric ; la signification varie selon la gamme et la télécommande, confirmer sur la notice."
@@ -2006,8 +1947,7 @@
       "cibles_par_systeme": {
         "VRV/DRV": "VRF4-1",
         "Mono split": "MS5-1",
-        "Multi split": "MS5-1",
-        "Eau glacée / CTA": "CTA5-1"
+        "Multi split": "MS5-1"
       },
       "confiance": "Élevé",
       "remarque": "Codes Panasonic splits / PACi ; confirmer sur la notice du modèle."
@@ -2021,10 +1961,9 @@
       "entree_arbre": "PERF",
       "type_cible": "jeton",
       "cibles_par_systeme": {
-        "VRV/DRV": "VRF3-1",
-        "Mono split": "MS2-1",
-        "Multi split": "MS2-1",
-        "Eau glacée / CTA": "CTA2-1"
+        "VRV/DRV": "CHAUD1-1",
+        "Mono split": "CHAUD1-1",
+        "Multi split": "CHAUD1-1"
       },
       "confiance": "Élevé",
       "remarque": "Codes Panasonic splits / PACi ; confirmer sur la notice du modèle."
@@ -2064,8 +2003,7 @@
       "cibles_par_systeme": {
         "VRV/DRV": "VRF5-1",
         "Mono split": "MS6-1",
-        "Multi split": "MS6-1",
-        "Eau glacée / CTA": "CTA6-1"
+        "Multi split": "MS6-1"
       },
       "confiance": "Moyen",
       "remarque": "Codes Panasonic splits / PACi ; confirmer sur la notice du modèle."
@@ -2093,8 +2031,7 @@
       "cibles_par_systeme": {
         "VRV/DRV": "VRF4-1",
         "Mono split": "MS5-1",
-        "Multi split": "MS5-1",
-        "Eau glacée / CTA": "CTA5-1"
+        "Multi split": "MS5-1"
       },
       "confiance": "Moyen",
       "remarque": "Codes Panasonic splits / PACi ; confirmer sur la notice du modèle."
@@ -2422,8 +2359,7 @@
       "cibles_par_systeme": {
         "VRV/DRV": "VRF5-1",
         "Mono split": "MS6-1",
-        "Multi split": "MS6-1",
-        "Eau glacée / CTA": "CTA6-1"
+        "Multi split": "MS6-1"
       },
       "confiance": "Moyen",
       "remarque": "Codes SMMS / splits Toshiba ; confirmer sur la notice du modèle."
@@ -2547,8 +2483,7 @@
       "cibles_par_systeme": {
         "VRV/DRV": "VRF5-1",
         "Mono split": "MS6-1",
-        "Multi split": "MS6-1",
-        "Eau glacée / CTA": "CTA6-1"
+        "Multi split": "MS6-1"
       },
       "confiance": "Moyen",
       "remarque": "Codes SMMS / splits Toshiba ; confirmer sur la notice du modèle."
@@ -2564,8 +2499,7 @@
       "cibles_par_systeme": {
         "VRV/DRV": "VRF4-1",
         "Mono split": "MS5-1",
-        "Multi split": "MS5-1",
-        "Eau glacée / CTA": "CTA5-1"
+        "Multi split": "MS5-1"
       },
       "confiance": "Moyen",
       "remarque": "Codes SMMS / splits Toshiba ; confirmer sur la notice du modèle."
@@ -2653,8 +2587,7 @@
       "cibles_par_systeme": {
         "VRV/DRV": "VRF5-1",
         "Mono split": "MS6-1",
-        "Multi split": "MS6-1",
-        "Eau glacée / CTA": "CTA6-1"
+        "Multi split": "MS6-1"
       },
       "confiance": "Moyen",
       "remarque": "Codes SMMS / splits Toshiba ; confirmer sur la notice du modèle."
@@ -2682,8 +2615,7 @@
       "cibles_par_systeme": {
         "VRV/DRV": "VRF4-1",
         "Mono split": "MS5-1",
-        "Multi split": "MS5-1",
-        "Eau glacée / CTA": "CTA5-1"
+        "Multi split": "MS5-1"
       },
       "confiance": "Moyen",
       "remarque": "Codes SMMS / splits Toshiba ; confirmer sur la notice du modèle."
@@ -2735,8 +2667,7 @@
       "cibles_par_systeme": {
         "VRV/DRV": "VRF4-1",
         "Mono split": "MS5-1",
-        "Multi split": "MS5-1",
-        "Eau glacée / CTA": "CTA5-1"
+        "Multi split": "MS5-1"
       },
       "confiance": "Moyen",
       "remarque": "Codes SMMS / splits Toshiba ; confirmer sur la notice du modèle."
@@ -2824,8 +2755,7 @@
       "cibles_par_systeme": {
         "VRV/DRV": "VRF5-1",
         "Mono split": "MS6-1",
-        "Multi split": "MS6-1",
-        "Eau glacée / CTA": "CTA6-1"
+        "Multi split": "MS6-1"
       },
       "confiance": "Moyen",
       "remarque": "Codes SMMS / splits Toshiba ; confirmer sur la notice du modèle."
@@ -2879,28 +2809,16 @@
       "remarque": "Codes SMMS / splits Toshiba ; confirmer sur la notice du modèle."
     },
     {
-      "cle": "Générique CTA|DEB-EAU",
-      "constructeur": "Générique CTA",
-      "code_defaut": "DEB-EAU",
-      "signification": "Défaut de débit d'eau glacée (contrôleur de débit / pressostat différentiel)",
-      "famille": "Hydraulique / eau glacée",
+      "cle": "Générique PAC|DEGIV",
+      "constructeur": "Générique PAC",
+      "code_defaut": "DEGIV",
+      "signification": "Dégivrage incomplet ou blocage de la batterie extérieure",
+      "famille": "Dégivrage",
       "entree_arbre": "C24",
       "type_cible": "conclusion",
       "cibles_par_systeme": {},
-      "confiance": "Élevé",
-      "remarque": "Applicable aux CTA et groupes d'eau glacée."
-    },
-    {
-      "cle": "Générique CTA|DEF-VAR",
-      "constructeur": "Générique CTA",
-      "code_defaut": "DEF-VAR",
-      "signification": "Défaut variateur de fréquence / surintensité ventilateur CTA",
-      "famille": "Ventilateur / variateur",
-      "entree_arbre": "C25",
-      "type_cible": "conclusion",
-      "cibles_par_systeme": {},
-      "confiance": "Élevé",
-      "remarque": "Relever le sous-code sur l'afficheur du variateur (courroie, moteur, surcharge)."
+      "confiance": "Moyen",
+      "remarque": "Vérifier résistances de dégivrage, sondes et écoulement des eaux de fonte."
     }
   ],
   "noeuds": {
@@ -3023,7 +2941,7 @@
       "symptome_principal": "pas_de_froid",
       "si_oui": "VRF3-2",
       "si_non": "C11",
-      "notes_terrain": "Outil/mesure : Contrôle visuel ; ΔT air repris / soufflé indicatif 8–12 K en froid | Action si anomalie : Nettoyer ou remplacer les filtres, nettoyer échangeur et turbine, dégager grilles et gaines. | Système : VRV/DRV | Manque de performance"
+      "notes_terrain": "Outil/mesure : Contrôle visuel ; ΔT air repris / soufflé indicatif 8–12 K en froid ou 15–22 K en chaud | Action si anomalie : Nettoyer ou remplacer les filtres, nettoyer échangeur et turbine, dégager grilles et gaines. | Système : VRV/DRV | Manque de performance"
     },
     "VRF3-2": {
       "id_noeud": "VRF3-2",
@@ -3408,7 +3326,7 @@
       "symptome_principal": "pas_de_froid",
       "si_oui": "MS2-2",
       "si_non": "C11",
-      "notes_terrain": "Outil/mesure : Contrôle visuel ; ΔT air repris / soufflé indicatif 8–12 K en froid | Action si anomalie : Nettoyer ou remplacer les filtres, nettoyer échangeur et turbine, dégager grilles et gaines. | Système : Mono split | Ne refroidit / ne chauffe pas"
+      "notes_terrain": "Outil/mesure : Contrôle visuel ; ΔT air repris / soufflé indicatif 8–12 K en froid ou 15–22 K en chaud | Action si anomalie : Nettoyer ou remplacer les filtres, nettoyer échangeur et turbine, dégager grilles et gaines. | Système : Mono split | Ne refroidit / ne chauffe pas"
     },
     "MS2-2": {
       "id_noeud": "MS2-2",
@@ -3784,159 +3702,27 @@
       "si_non": "C23",
       "notes_terrain": "Outil/mesure : Table des codes constructeur. | Action si anomalie : Contrôler le compresseur (bobinage, isolement) puis la carte inverter ; groupe consigné, attendre la décharge du bus DC. | Système : Mono split | Code défaut affiché"
     },
-    "CTA1-1": {
-      "id_noeud": "CTA1-1",
-      "question_ou_action": "Tension présente à l'armoire électrique de la CTA (sectionneur et disjoncteurs enclenchés) ?",
-      "type_clim": "eau_glacee_cta",
-      "tubes": "non_applicable",
-      "perimetre": "global",
-      "symptome_principal": "ne_demarre_pas",
-      "si_oui": "CTA1-2",
-      "si_non": "C01",
-      "notes_terrain": "Outil/mesure : Multimètre ~400 V / 230 V | Action si anomalie : Réenclencher la protection amont après contrôle d'isolement. | Système : Eau glacée / CTA | CTA ne démarre pas"
-    },
-    "CTA1-2": {
-      "id_noeud": "CTA1-2",
-      "question_ou_action": "Le variateur de fréquence ou le contacteur du ventilateur est-il alimenté sans défaut actif ?",
-      "type_clim": "eau_glacee_cta",
-      "tubes": "non_applicable",
-      "perimetre": "global",
-      "symptome_principal": "ne_demarre_pas",
-      "si_oui": "CTA1-3",
-      "si_non": "C25",
-      "notes_terrain": "Outil/mesure : Afficheur du variateur, voyants relais thermique | Action si anomalie : Relever le code du variateur, contrôler moteur, courroie et protection thermique. | Système : Eau glacée / CTA | CTA ne démarre pas"
-    },
-    "CTA1-3": {
-      "id_noeud": "CTA1-3",
-      "question_ou_action": "Une demande de marche est-elle active (GTB, horloge, thermostat ou commande locale) ?",
-      "type_clim": "eau_glacee_cta",
-      "tubes": "non_applicable",
-      "perimetre": "global",
-      "symptome_principal": "ne_demarre_pas",
-      "si_oui": "C14",
-      "si_non": "C14",
-      "notes_terrain": "Outil/mesure : Superviseur GTB / afficheur régulateur | Action si anomalie : Vérifier programmation horaire, asservissement incendie/fenêtre et consignes. | Système : Eau glacée / CTA | CTA ne démarre pas"
-    },
-    "CTA2-1": {
-      "id_noeud": "CTA2-1",
-      "question_ou_action": "Filtres d'air (G4/F7), batterie et registres d'air sont-ils propres et correctement ouverts ?",
-      "type_clim": "eau_glacee_cta",
+    "CHAUD1-1": {
+      "id_noeud": "CHAUD1-1",
+      "question_ou_action": "L'échangeur extérieur est-il libre de givre excessif et les cycles de dégivrage se lancent-ils correctement ?",
+      "type_clim": "tous",
       "tubes": "non_applicable",
       "perimetre": "global",
       "symptome_principal": "pas_de_froid",
-      "si_oui": "CTA2-2",
-      "si_non": "C11",
-      "notes_terrain": "Outil/mesure : Manomètre différentiel / contrôle visuel filtres et registres | Action si anomalie : Remplacer les filtres encrassés, nettoyer la batterie et vérifier l'ouverture des registres. | Système : Eau glacée / CTA | Manque de froid / chaud"
-    },
-    "CTA2-2": {
-      "id_noeud": "CTA2-2",
-      "question_ou_action": "La courroie et le ventilateur de soufflage tournent-ils normalement (sens, vitesse, débit) ?",
-      "type_clim": "eau_glacee_cta",
-      "tubes": "non_applicable",
-      "perimetre": "global",
-      "symptome_principal": "pas_de_froid",
-      "si_oui": "CTA2-3",
-      "si_non": "C25",
-      "notes_terrain": "Outil/mesure : Contrôle visuel CTA consignée, pince ampèremétrique | Action si anomalie : Remplacer ou retendre la courroie, vérifier poulies et variateur de fréquence. | Système : Eau glacée / CTA | Manque de froid / chaud"
-    },
-    "CTA2-3": {
-      "id_noeud": "CTA2-3",
-      "question_ou_action": "Le débit d'eau glacée est-il correct (pompe active, filtre à tamis propre, vanne 3 voies ouverte, ΔT eau cohérent) ?",
-      "type_clim": "eau_glacee_cta",
-      "tubes": "non_applicable",
-      "perimetre": "global",
-      "symptome_principal": "pas_de_froid",
-      "si_oui": "CTA2-4",
+      "si_oui": "CHAUD1-2",
       "si_non": "C24",
-      "notes_terrain": "Outil/mesure : Thermomètres départ/retour eau glacée (ΔT indicatif ~5 K), manomètres | Action si anomalie : Nettoyer le filtre à tamis, purger l'air, vérifier la vanne 3 voies et la pompe. | Système : Eau glacée / CTA | Manque de froid / chaud"
+      "notes_terrain": "Outil/mesure : Contrôle visuel de la batterie extérieure + suivi du cycle de dégivrage | Action si anomalie : Vérifier dégivrage, résistances/limiteur, sondes et évacuation des eaux de fonte. | Système : VRV/DRV, Mono split, Multi split | Manque de chauffage / dégivrage"
     },
-    "CTA2-4": {
-      "id_noeud": "CTA2-4",
-      "question_ou_action": "Les sondes de soufflage, reprise et d'eau sont-elles cohérentes avec une mesure de référence ?",
-      "type_clim": "eau_glacee_cta",
+    "CHAUD1-2": {
+      "id_noeud": "CHAUD1-2",
+      "question_ou_action": "L'inversion de cycle (vanne 4 voies) et l'appoint éventuel sont-ils actifs avec un ΔT air soufflé / repris cohérent ?",
+      "type_clim": "tous",
       "tubes": "non_applicable",
       "perimetre": "global",
       "symptome_principal": "pas_de_froid",
-      "si_oui": "C20",
-      "si_non": "C10",
-      "notes_terrain": "Outil/mesure : Thermomètre de référence vs valeur lue sur le régulateur | Action si anomalie : Remplacer la sonde dérivée ou contrôler son câblage/bornier. | Système : Eau glacée / CTA | Manque de froid / chaud"
-    },
-    "CTA3-1": {
-      "id_noeud": "CTA3-1",
-      "question_ou_action": "Le siphon et le bac à condensats s'écoulent-ils librement lors d'un test à l'eau ?",
-      "type_clim": "eau_glacee_cta",
-      "tubes": "non_applicable",
-      "perimetre": "global",
-      "symptome_principal": "fuite_eau_condensats",
-      "si_oui": "CTA3-2",
-      "si_non": "C12",
-      "notes_terrain": "Outil/mesure : Test à l'eau dans le bac, contrôle de la garde d'eau du siphon | Action si anomalie : Déboucher le siphon, vérifier la pente et nettoyer le bac à condensats. | Système : Eau glacée / CTA | Fuite d'eau / condensats"
-    },
-    "CTA3-2": {
-      "id_noeud": "CTA3-2",
-      "question_ou_action": "L'isolation de la batterie, des tuyauteries et du caisson est-elle intacte (pas de condensation externe) ?",
-      "type_clim": "eau_glacee_cta",
-      "tubes": "non_applicable",
-      "perimetre": "global",
-      "symptome_principal": "fuite_eau_condensats",
-      "si_oui": "C24",
-      "si_non": "C18",
-      "notes_terrain": "Outil/mesure : Contrôle visuel des piquages et calorifuges | Action si anomalie : Refaire l'isolation des tuyauteries et contrôler les joints du caisson. | Système : Eau glacée / CTA | Fuite d'eau / condensats"
-    },
-    "CTA4-1": {
-      "id_noeud": "CTA4-1",
-      "question_ou_action": "Courroie, poulies et roulements du ventilateur sont-ils en bon état et bien alignés ?",
-      "type_clim": "eau_glacee_cta",
-      "tubes": "non_applicable",
-      "perimetre": "global",
-      "symptome_principal": "bruit_anormal",
-      "si_oui": "CTA4-2",
-      "si_non": "C25",
-      "notes_terrain": "Outil/mesure : Contrôle visuel et rotation manuelle CTA consignée | Action si anomalie : Remplacer courroie/roulements et réaligner les poulies. | Système : Eau glacée / CTA | Bruit / vibrations"
-    },
-    "CTA4-2": {
-      "id_noeud": "CTA4-2",
-      "question_ou_action": "Plots anti-vibratiles, manchettes souples et fixations du caisson sont-ils intacts ?",
-      "type_clim": "eau_glacee_cta",
-      "tubes": "non_applicable",
-      "perimetre": "global",
-      "symptome_principal": "bruit_anormal",
-      "si_oui": "C23",
-      "si_non": "C17",
-      "notes_terrain": "Outil/mesure : Contrôle visuel et serrage | Action si anomalie : Resserrer les fixations, remplacer les plots ou manchettes souples abîmés. | Système : Eau glacée / CTA | Bruit / vibrations"
-    },
-    "CTA5-1": {
-      "id_noeud": "CTA5-1",
-      "question_ou_action": "La batterie / condenseur et la circulation d'air sont-ils dégagés (hors circuit hydraulique eau glacée) ?",
-      "type_clim": "eau_glacee_cta",
-      "tubes": "non_applicable",
-      "perimetre": "global",
-      "symptome_principal": "defaut_haute_pression",
-      "si_oui": "C20",
-      "si_non": "C04",
-      "notes_terrain": "Outil/mesure : Contrôle visuel batterie et ventilateurs | Action si anomalie : Nettoyer la batterie ; sur CTA eau glacée, contrôler le groupe froid amont. | Système : Eau glacée / CTA | Défaut haute pression"
-    },
-    "CTA6-1": {
-      "id_noeud": "CTA6-1",
-      "question_ou_action": "Le débit d'eau glacée et la température départ eau du groupe froid amont sont-ils normaux ?",
-      "type_clim": "eau_glacee_cta",
-      "tubes": "non_applicable",
-      "perimetre": "global",
-      "symptome_principal": "defaut_basse_pression",
-      "si_oui": "C20",
-      "si_non": "C24",
-      "notes_terrain": "Outil/mesure : Thermomètres et manomètres départ/retour eau | Action si anomalie : Rétablir le débit d'eau glacée (filtre, pompe, purge) et contrôler le groupe d'eau glacée amont. | Système : Eau glacée / CTA | Défaut basse pression"
-    },
-    "CTA7-1": {
-      "id_noeud": "CTA7-1",
-      "question_ou_action": "Un défaut est-il affiché sur le régulateur CTA, le variateur de fréquence ou la GTB ?",
-      "type_clim": "eau_glacee_cta",
-      "tubes": "non_applicable",
-      "perimetre": "global",
-      "symptome_principal": "code_defaut_affiche",
-      "si_oui": "CTA2-1",
-      "si_non": "C23",
-      "notes_terrain": "Outil/mesure : Afficheur régulateur / variateur / GTB | Action si anomalie : Relever le code précis et dérouler le contrôle air/courroie/eau glacée. | Système : Eau glacée / CTA | Code défaut affiché"
+      "si_oui": "VRF3-4",
+      "si_non": "C16",
+      "notes_terrain": "Outil/mesure : Thermomètres reprise/soufflage + contrôle bobine et commutation vanne 4 voies | Action si anomalie : Si vanne 4 voies OK mais consigne non atteinte, contrôler appoint/délestage (C25) ou charge fluide. | Système : VRV/DRV, Mono split, Multi split | Manque de chauffage / dégivrage"
     }
   },
   "conclusions": {
@@ -4103,17 +3889,17 @@
     },
     "C24": {
       "id_conclusion": "C24",
-      "panne_probable": "Défaut débit d'eau glacée / échangeur hydraulique (pompe, filtre à tamis, vanne 3 voies ou embouage)",
-      "actions_correctives": "Contrôler le fonctionnement de la pompe, la propreté du filtre à tamis et l'ouverture de la vanne 3 voies ; purger l'air du réseau ; vérifier la pression différentielle et le ΔT eau (typiquement 5 K).",
-      "pieces_a_prevoir": "Filtre à tamis, joint, purgeur, servomoteur de vanne",
+      "panne_probable": "Dégivrage inefficace ou résistances de dégivrage / bac défaillantes",
+      "actions_correctives": "Vérifier l'accumulation de givre sur l'échangeur extérieur, la continuité des résistances de dégivrage / limiteur thermique, la cohérence des sondes de dégivrage et l'évacuation des eaux de fonte ; lancer un cycle de dégivrage manuel si disponible.",
+      "pieces_a_prevoir": "Résistance de dégivrage, limiteur thermique, sonde dégivrage",
       "criticite": "Majeure"
     },
     "C25": {
       "id_conclusion": "C25",
-      "panne_probable": "Défaut courroie, poulie ou variateur du ventilateur de soufflage / reprise (CTA)",
-      "actions_correctives": "Consigner la CTA ; contrôler tension et état de la courroie, alignement des poulies, roulements et défaut affiché sur le variateur de fréquence ; remplacer la courroie ou réarmer/paramétrer le variateur.",
-      "pieces_a_prevoir": "Courroie, roulements, poulie",
-      "criticite": "Majeure"
+      "panne_probable": "Appoint électrique ou régulation chauffage / dérogation non active",
+      "actions_correctives": "Vérifier les consignes chaud, l'autorisation d'appoint (si présent), la présence d'un verrouillage ou délestage et la cohérence des sondes de soufflage / reprise.",
+      "pieces_a_prevoir": "Relais d'appoint, sonde température, régulation",
+      "criticite": "Mineure"
     }
   }
 }
