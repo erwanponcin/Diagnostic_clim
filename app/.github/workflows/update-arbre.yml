@@ -1,0 +1,83 @@
+name: Build & Deploy Arbre Clim
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'app/data/modele_arbre_decision_clim.xlsx'
+      - 'modele_arbre_decision_clim.xlsx'
+      - 'app/tools/**'
+      - 'app/web/**'
+      - '.github/workflows/update-arbre.yml'
+      - 'app/.github/workflows/update-arbre.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages-arbre-clim"
+  cancel-in-progress: false
+
+jobs:
+  export-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: python -m pip install pandas openpyxl
+
+      - name: Sync root Excel if newer
+        run: |
+          if [ -f "modele_arbre_decision_clim.xlsx" ]; then
+            cp -f "modele_arbre_decision_clim.xlsx" "app/data/modele_arbre_decision_clim.xlsx"
+          fi
+
+      - name: Validate workbook
+        run: python app/tools/validate_arbre.py "app/data/modele_arbre_decision_clim.xlsx"
+
+      - name: Export arbre.json
+        run: python app/tools/export_arbre.py "app/data/modele_arbre_decision_clim.xlsx" "app/web/arbre.json" "prod"
+
+      - name: Commit updated arbre.json if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add app/web/arbre.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(web): mise a jour arbre.json depuis Excel"
+            git pull --rebase origin main
+            git push
+          fi
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./app/web
+
+  deploy:
+    needs: export-and-publish
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/configure-pages@v5
+        with:
+          static_site_generator: static
+        continue-on-error: true
+      - name: Actions deploy
+        uses: actions/deploy-pages@v4
