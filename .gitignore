@@ -1,3 +1,10 @@
+~$*
+~*.tmp
+*.bak
+*.swp
 backups/
-*.ps1
-*.cmd
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+Thumbs.db

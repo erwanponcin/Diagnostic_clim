@@ -1,0 +1,64 @@
+name: Build & Deploy Arbre Clim
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "data/modele_arbre_decision_clim.xlsx"
+      - "tools/**"
+      - "web/**"
+      - ".github/workflows/update-arbre.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages-build"
+  cancel-in-progress: false
+
+jobs:
+  export-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install pandas openpyxl
+
+      - name: Validate & export arbre.json
+        run: python tools/export_arbre.py "data/modele_arbre_decision_clim.xlsx" "web/arbre.json" "prod"
+
+      - name: Commit updated arbre.json if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add web/arbre.json
+          if ! git diff --staged --quiet; then
+            git commit -m "chore(data): mise à jour arbre.json depuis Excel [skip ci]"
+            git push
+          fi
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./web
+
+  deploy:
+    needs: export-and-publish
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

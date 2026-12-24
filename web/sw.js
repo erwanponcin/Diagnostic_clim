@@ -1,4 +1,4 @@
-const CACHE_NAME = "diag-clim-v3-cache-v1";
+const CACHE_NAME = "diag-clim-cache-v1";
 const ASSETS = [
   "./",
   "./index.html",
@@ -28,7 +28,6 @@ self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
   const url = new URL(event.request.url);
 
-  // Pour arbre.json : réseau d'abord si en ligne, sinon cache (pour recevoir les mises à jour Excel)
   if (url.pathname.endsWith("/arbre.json") || url.pathname.endsWith("arbre.json")) {
     event.respondWith(
       fetch(event.request)
