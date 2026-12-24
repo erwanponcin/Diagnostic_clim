@@ -2,7 +2,7 @@
   "meta": {
     "version": "prod",
     "source_excel": "modele_arbre_decision_clim.xlsx",
-    "genere_le": "2026-12-24 08:42 UTC",
+    "genere_le": "2026-12-24 08:49 UTC",
     "stats": {
       "noeuds": 80,
       "conclusions": 23,
